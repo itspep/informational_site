@@ -1,0 +1,26 @@
+{
+  "name": "informational_site",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --inspect index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itspep/informational_site.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/itspep/informational_site/issues"
+  },
+  "homepage": "https://github.com/itspep/informational_site#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

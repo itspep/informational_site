@@ -1,27 +1,19 @@
-const http = require("http");
-const fs = require("fs");
+const express = require('express');
+const app = express();
+const port = 3000;
 
-const server = http.createServer((req, res) => {
-  let filePath = "";
-
-  if (req.url === "/") {
-    filePath = "index.html";
-  } else if (req.url === "/about") {
-    filePath = "about.html";
-  } else if (req.url === "/contact-me") {
-    filePath = "contact-me.html";
-  } else {
-    filePath = "404.html";
-    res.statusCode = 404;
-  }
-
-  fs.readFile(filePath, (err, data) => {
-    res.setHeader("Content-Type", "text/html");
-    res.write(data);
-    res.end();
-  });
+app.get('/', (req, res) => {
+  res.sendFile(__dirname + '/index.html');
 });
 
-server.listen(8080, () => {
-  console.log("Server running at http://localhost:8080");
+app.get('/about', (req, res) => {
+  res.sendFile(__dirname + '/about.html');
+});
+
+app.get('/contact-me', (req, res) => {
+  res.sendFile(__dirname + '/contact-me.html');
+});
+
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
 });
